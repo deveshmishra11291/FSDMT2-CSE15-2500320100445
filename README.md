@@ -20,6 +20,19 @@ Endpoints:
 - `PUT /api/products/:id` — Update product by ID
 - `DELETE /api/products/:id` — Delete product by ID
 
+### Module 2: Shopping Cart Management
+Schema (`Cart`):
+- `userName` (String, required)
+- `productId` (ObjectId, ref `Product`, required)
+- `quantity` (Number, required, min `1`)
+- `addedAt` (Date, default `Date.now`)
+
+Endpoints:
+- `POST /api/cart` — Add a product to cart
+- `GET /api/cart/:userName` — Retrieve cart items of a user (populated with product details)
+- `PUT /api/cart/:id` — Update product quantity
+- `DELETE /api/cart/:id` — Remove an item from cart
+
 ## Setup & Run
 
 ```bash

@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const productRoutes = require('./routes/productRoutes');
+const cartRoutes = require('./routes/cartRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -14,12 +15,16 @@ app.get('/', (req, res) => {
     message: 'E-Commerce Management System API is running',
     modules: {
       products: '/api/products',
+      cart: '/api/cart',
     },
   });
 });
 
 // Module 1: Product Management
 app.use('/api/products', productRoutes);
+
+// Module 2: Shopping Cart Management
+app.use('/api/cart', cartRoutes);
 
 // 404 & global error handling
 app.use(notFound);
