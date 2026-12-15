@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const mongoose = require('mongoose');
 const productRoutes = require('./routes/productRoutes');
 const cartRoutes = require('./routes/cartRoutes');
 const orderRoutes = require('./routes/orderRoutes');
@@ -13,12 +14,25 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
-    message: 'E-Commerce Management System API is running',
+    service: 'MT2-LABEXAM E-Commerce Management System API',
+    version: '1.0.0',
     modules: {
       products: '/api/products',
       cart: '/api/cart',
       orders: '/api/orders',
+      health: '/api/health',
     },
+  });
+});
+
+app.get('/api/health', (req, res) => {
+  const dbStates = ['disconnected', 'connected', 'connecting', 'disconnecting'];
+  res.status(200).json({
+    success: true,
+    status: 'healthy',
+    database: dbStates[mongoose.connection.readyState] || 'unknown',
+    uptimeSeconds: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
   });
 });
 
