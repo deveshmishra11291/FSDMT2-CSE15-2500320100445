@@ -33,6 +33,20 @@ Endpoints:
 - `PUT /api/cart/:id` — Update product quantity
 - `DELETE /api/cart/:id` — Remove an item from cart
 
+### Module 3: Order Management
+Schema (`Order`):
+- `userName` (String, required)
+- `products` (Array of product details: `productId`, `productName`, `price`, `quantity`, `subtotal`)
+- `totalAmount` (Number, dynamically calculated)
+- `orderStatus` (String, enum `['Placed', 'Shipped', 'Delivered']`, default `'Placed'`)
+- `orderDate` (Date, default `Date.now`)
+
+Endpoints:
+- `POST /api/orders` — Place a new order (accepts `products` array or checks out from user's cart, verifies stock, calculates `totalAmount`, reduces product stock)
+- `GET /api/orders` — Retrieve all orders
+- `GET /api/orders/:id` — Retrieve order by ID
+- `PUT /api/orders/:id/status` — Update order status (`Shipped` or `Delivered`)
+
 ## Setup & Run
 
 ```bash

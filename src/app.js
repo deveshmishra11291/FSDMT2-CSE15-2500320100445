@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const productRoutes = require('./routes/productRoutes');
 const cartRoutes = require('./routes/cartRoutes');
+const orderRoutes = require('./routes/orderRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -16,6 +17,7 @@ app.get('/', (req, res) => {
     modules: {
       products: '/api/products',
       cart: '/api/cart',
+      orders: '/api/orders',
     },
   });
 });
@@ -25,6 +27,9 @@ app.use('/api/products', productRoutes);
 
 // Module 2: Shopping Cart Management
 app.use('/api/cart', cartRoutes);
+
+// Module 3: Order Management
+app.use('/api/orders', orderRoutes);
 
 // 404 & global error handling
 app.use(notFound);
